@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1022">
+<title>Postmortem: chess game review</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><h1>Postmortem</h1><div><button id="install" hidden>Install app</button> <button id="theme">Light / dark</button></div></header>
+<main>
+<section id="setup" class="glass">
+  <nav class="row">
+    <button data-tab="type" class="on">Type</button><button data-tab="play">Board</button><button data-tab="photo">Photo</button>
+  </nav>
+  <div id="tab-play" hidden>
+    <div id="playBoard" class="board"></div>
+    <div class="row"><label>Promote to <select id="promo"><option value="q">Queen</option><option value="r">Rook</option><option value="b">Bishop</option><option value="n">Knight</option></select></label><button id="undo">Undo</button></div>
+  </div>
+  <div id="tab-photo" hidden>
+    <label class="file">Choose or take a photo<input id="photo" type="file" accept="image/*"></label>
+    <img id="preview" alt="Your scoresheet" hidden>
+  </div>
+  <textarea id="moves" rows="7" placeholder="1. e4 e5 2. Nf3 Nc6 (or paste PGN)" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+  <div id="status" aria-live="polite"></div>
+  <div class="row"><select id="depth"><option value="10">Fast</option><option value="14">Deep</option></select><button id="clear">Clear</button><button id="analyze" class="primary">Analyze game</button></div>
+  <progress id="progress" hidden></progress>
+</section>
+<section id="review" hidden>
+  <div class="glass">
+    <div class="stage"><div id="evalbar"><i></i><span></span></div><div id="board" class="board"></div></div>
+    <div class="row"><button data-go="start">Start</button><button data-go="-1">Back</button><button data-go="1">Next</button><button data-go="end">End</button><button id="flip">Flip</button></div>
+    <p id="verdict"></p>
+    <ol id="lines"></ol>
+  </div>
+  <div class="glass">
+    <div id="accuracy" class="row"></div>
+    <svg id="graph" viewBox="0 0 100 40" preserveAspectRatio="none"></svg>
+    <div id="list"></div>
+    <button id="new">New game</button>
+  </div>
+</section>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
